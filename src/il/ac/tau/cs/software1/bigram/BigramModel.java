@@ -243,13 +243,15 @@ public class BigramModel {
      */
     public boolean isLegalSentence(String sentence) { // Question 5
         String[] wordsArr = sentence.split("\\s+");
-        if(wordsArr.length == 0)
+        if(sentence == "")
             return true;
         int curIndex = findIndex(mVocabulary, wordsArr[0]);
+        if(curIndex == ELEMENT_NOT_FOUND)
+            return false;
         for (int i = 1; i < wordsArr.length; i++) 
         {
             int nextIndex = findIndex(mVocabulary, wordsArr[i]);
-            if(curIndex == ELEMENT_NOT_FOUND || nextIndex == ELEMENT_NOT_FOUND)
+            if(nextIndex == ELEMENT_NOT_FOUND)
             {
                 return false;
             }
